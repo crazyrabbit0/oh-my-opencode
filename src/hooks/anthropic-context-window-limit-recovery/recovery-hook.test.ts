@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from "bun:test"
+import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test"
 import type { PluginInput } from "@opencode-ai/plugin"
 
 const executeCompactMock = mock(async () => {})
@@ -70,6 +70,10 @@ describe("createAnthropicContextWindowLimitRecoveryHook", () => {
     executeCompactMock.mockClear()
     getLastAssistantMock.mockClear()
     parseAnthropicTokenLimitErrorMock.mockClear()
+  })
+
+  afterEach(() => {
+    mock.restore()
   })
 
   test("cancels pending timer when session.idle handles compaction first", async () => {
