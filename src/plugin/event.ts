@@ -110,8 +110,6 @@ export function createEventHandler(args: {
   const lastHandledRetryStatusKey = new Map<string, string>()
   const lastKnownModelBySession = new Map<string, { providerID: string; modelID: string }>()
 
-  const dispatchToHooks = async (input: { event: { type: string; properties?: Record<string, unknown> } }): Promise<void> => {
-
 const dispatchToHooks = async (input: EventInput): Promise<void> => {
     await Promise.resolve(hooks.autoUpdateChecker?.event?.(input))
     await Promise.resolve(hooks.claudeCodeHooks?.event?.(input))
@@ -132,6 +130,7 @@ const dispatchToHooks = async (input: EventInput): Promise<void> => {
     await Promise.resolve(hooks.ralphLoop?.event?.(input))
     await Promise.resolve(hooks.stopContinuationGuard?.event?.(input))
     await Promise.resolve(hooks.compactionTodoPreserver?.event?.(input))
+    await Promise.resolve(hooks.writeExistingFileGuard?.event?.(input))
     await Promise.resolve(hooks.atlasHook?.handler?.(input))
   }
 
